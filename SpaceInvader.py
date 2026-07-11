@@ -14,6 +14,7 @@ BULLET_SPEED_Y = 10
 COLLISION_DISTANCE = 27
 
 pygame.init()
+pygame.mixer.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load('background.jpeg')
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -49,6 +50,8 @@ font = pygame.font.Font('freesansbold.ttf', 32)
 text_x = 10
 text_y = 10
 over_font = pygame.font.Font('freesansbold.ttf', 64)
+pygame.mixer.music.load("sound.mp3")
+pygame.mixer.music.play(-1)
 def show_score(x, y):
     score = font.render("Score: " + str(score_value), True, (255, 255, 255))
     screen.blit(score, (x, y))
@@ -94,6 +97,7 @@ while running:
 
     for i in range(num_of_enemies):
         if enemy_y[i] > 340:
+            pygame.mixer.music.stop()
             for j in range(num_of_enemies):
                 enemy_y[j] = 2000
             game_over_text()
